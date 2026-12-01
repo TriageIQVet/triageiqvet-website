@@ -318,6 +318,7 @@ footer p { max-width: 60ch; }
       <button type="button" data-jump="p-med">Medications</button>
       <button type="button" data-jump="p-board">Whiteboard</button>
       <button type="button" data-jump="p-record">Medical record</button>
+      <button type="button" data-jump="p-comply">Compliance</button>
       <button type="button" data-jump="p-desk">Front desk</button>
       <button type="button" data-jump="p-stay">Boarding and grooming</button>
       <button type="button" data-jump="p-reports">Reports</button>
@@ -348,6 +349,8 @@ footer p { max-width: 60ch; }
       <li><span class="dot done"></span><div><b>Costs protect margins.</b> A supplier price rise over the clinic's limit lands on a review list before it changes a fee.</div></li>
       <li><span class="dot done"></span><div><b>Controlled drugs tracked by bottle.</b> Every draw is logged and checked against counts, and waste needs a witness. Only the Medical Director verifies receipts.</div></li>
       <li><span class="dot done"></span><div><b>Reports for inspection.</b> The controlled-drug log runs for any date range, split by schedule.</div></li>
+      <li><span class="dot done"></span><div><b>Receiving by delivery.</b> Check in a whole delivery against its order, with lots and expiry dates, in one pass.</div></li>
+      <li><span class="dot done"></span><div><b>Disposal on the record.</b> Expired and returned stock is disposed of with a reason, and controlled drugs need a witness.</div></li>
     </ul>
   </div></section>
 
@@ -358,6 +361,7 @@ footer p { max-width: 60ch; }
         <li><span class="dot done"></span><div><b>Emergency doses are ready first.</b> The monitoring sheet lists each ER drug already calculated for this patient.</div></li>
         <li><span class="dot done"></span><div><b>One dose starts the schedule.</b> A drug given in surgery prefills the start of its follow-up doses.</div></li>
         <li><span class="dot done"></span><div><b>Prescriptions carry their history.</b> Refills left, expiry and the original prescriber follow every refill.</div></li>
+      <li><span class="dot done"></span><div><b>Written prescriptions.</b> Print or send a signed prescription to an outside pharmacy, with substitution allowed or not.</div></li>
       </ul>
       <figure class="shot"><div class="vwrap"><video src="emergency.mp4" poster="emergency.jpg" width="1000" height="720" muted loop playsinline preload="metadata" aria-label="Video: today's weight typed on the SOAP, the Emergency drugs pop-up showing the mL to draw for each drug, and Epinephrine added to the visit"></video><button class="vbtn" type="button" aria-label="Pause video">Pause</button></div><figcaption>Workflow recorded in the TriageIQ Vet prototype, with sample data.</figcaption></figure>
     </div>
@@ -369,7 +373,7 @@ footer p { max-width: 60ch; }
       <ul class="checks">
       <li><span class="dot done"></span><div><b>Any combination of boards.</b> Appointments, ER, surgery, isolation, inpatient, boarding and grooming.</div></li>
       <li><span class="dot done"></span><div><b>Marking done charges and draws stock.</b> The treatment sheet does the billing as care happens.</div></li>
-      <li><span class="dot done"></span><div><b>Monitoring sheets.</b> Anesthesia records and ER doses feed the treatment sheet. Tap the next time box to record a vital.</div></li>
+      <li><span class="dot done"></span><div><b>Monitoring sheets.</b> Anesthesia records and ER doses feed the treatment sheet. Enter moves to the next vital for that time, and the whiteboard shows when the next reading is due.</div></li>
     </ul>
       <figure class="shot"><div class="vwrap"><video src="whiteboard.mp4" poster="whiteboard.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="Video: the hospital whiteboard checking off SOAP sections, a late treatment in red marked done on the treatment sheet, and the patient marked critical moving to the top"></video><button class="vbtn" type="button" aria-label="Pause video">Pause</button></div><figcaption>Workflow recorded in the TriageIQ Vet prototype, with sample data.</figcaption></figure>
     </div>
@@ -381,8 +385,21 @@ footer p { max-width: 60ch; }
       <li><span class="dot done"></span><div><b>Signed, then permanently locked.</b> A signed SOAP can be unlocked until the permanent lock. After that, changes are addenda with an author and a time, never edits.</div></li>
       <li><span class="dot done"></span><div><b>Body, eye and dental maps.</b> Saved into the record by species and carried to the next visit.</div></li>
       <li><span class="dot done"></span><div><b>See who else is working.</b> When someone is on the same SOAP, their changes appear as they make them.</div></li>
-      <li><span class="dot done"></span><div><b>Certificates.</b> Spay/neuter, domestic and international health certificates fill from the patient record for a DVM to approve.</div></li>
+      <li><span class="dot done"></span><div><b>Certificates.</b> Rabies, rabies exemption, spay/neuter, domestic and international health certificates fill from the patient record for a DVM to approve.</div></li>
+      <li><span class="dot done"></span><div><b>A full-page rabies certificate.</b> Product, manufacturer, lot, serial number, vial expiry and next due, with the DVM’s license number and signature added automatically.</div></li>
+      <li><span class="dot done"></span><div><b>Print or send what you see.</b> Filter the record, then print it or send it to the client or another clinic.</div></li>
       <li><span class="dot done"></span><div><b>Signed records are never erased.</b> They are corrected with addenda, and every change has an audit entry.</div></li>
+    </ul>
+  </div></section>
+
+  <section id="p-comply"><div class="wrap feature">
+    <div class="intro"><h2>Compliance built into the day</h2><p>The rules your state sets are checked as the work happens, not found at inspection.</p></div>
+    <ul class="checks">
+      <li><span class="dot done"></span><div><b>State-required wording.</b> Certificates, prescriptions and labels carry the wording your state requires.</div></li>
+      <li><span class="dot done"></span><div><b>Controlled drugs, start to finish.</b> DEA order forms, a witness for every waste, daily counts and the state prescription monitoring file.</div></li>
+      <li><span class="dot done"></span><div><b>No controlled prescription without an address.</b> The client’s full address is required before one can be written.</div></li>
+      <li><span class="dot done"></span><div><b>Records kept as long as the law says.</b> Choose when untouched records are archived and how long they are kept.</div></li>
+      <li><span class="dot done"></span><div><b>An audit log nobody can edit.</b> Who did what, when and why, for every change and every deletion.</div></li>
     </ul>
   </div></section>
 
@@ -396,6 +413,8 @@ footer p { max-width: 60ch; }
       <li><span class="dot done"></span><div><b>A waitlist that fills openings.</b> See who's waiting, most urgent first, and drag them onto an open time to book.</div></li>
       <li><span class="dot done"></span><div><b>Two-way texting and email.</b> Every client message is saved on the client. Texts go only to clients who agreed.</div></li>
       <li><span class="dot done"></span><div><b>Price lookup on every page.</b> It shows the total with fees, and builds an estimate as you go.</div></li>
+      <li><span class="dot done"></span><div><b>Pay several invoices at once.</b> One payment covers a client’s open invoices, oldest first.</div></li>
+      <li><span class="dot done"></span><div><b>Statements in one click.</b> Print every client’s account statement together, or one at a time.</div></li>
       <li><span class="dot done"></span><div><b>Simple end of day.</b> Card payments come over automatically. Staff count the rest, and a difference creates a task to check it.</div></li>
     </ul>
       <figure class="shot"><div class="vwrap"><video src="calendar.mp4" poster="calendar.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="Video: booking from an open time, holding it for 24 hours, confirming the hold, and dragging a patient from the waitlist onto the calendar"></video><button class="vbtn" type="button" aria-label="Pause video">Pause</button></div><figcaption>Workflow recorded in the TriageIQ Vet prototype, with sample data.</figcaption></figure>
@@ -408,6 +427,7 @@ footer p { max-width: 60ch; }
       <li><span class="dot done"></span><div><b>A whole stay on one screen.</b> The week, with each day's services, activities, notes and charges.</div></li>
       <li><span class="dot done"></span><div><b>Recurring care in one step.</b> Walks, feeds and own-medication doses are added once for the stay.</div></li>
       <li><span class="dot done"></span><div><b>Admission forms fill the record.</b> The signed form supplies the emergency contact and the can't-reach treatment limit.</div></li>
+      <li><span class="dot done"></span><div><b>Daily report cards.</b> Meals, potty, mood and activities for the owner, every day of the stay.</div></li>
       <li><span class="dot done"></span><div><b>Daycare in two clicks.</b> Vaccines are checked and capacity updates.</div></li>
       <li><span class="dot done"></span><div><b>One checkout.</b> Boarding, grooming and medical invoices are paid together, each kept as its own invoice.</div></li>
     </ul>
@@ -421,7 +441,7 @@ footer p { max-width: 60ch; }
       <li><span class="dot done"></span><div><b>More than 25 built-in reports.</b> Revenue by month, production by provider, daily close-out, reminder compliance, lapsed clients, inventory expiring and the controlled-drug log.</div></li>
       <li><span class="dot done"></span><div><b>Against last year.</b> Revenue and production show the same period last year and the change.</div></li>
       <li><span class="dot done"></span><div><b>Click to see why.</b> A bar or a row opens the invoices, items or patients behind the number.</div></li>
-      <li><span class="dot done"></span><div><b>Save, share or export.</b> Save a report to run again, share it with coworkers or user groups, or export it to a spreadsheet.</div></li>
+      <li><span class="dot done"></span><div><b>Save, share or download.</b> Save a report to run again, share it with coworkers or user groups, or download it as a PDF, Excel or CSV file.</div></li>
     </ul>
       <figure class="shot"><div class="vwrap"><video src="reports.mp4" poster="reports.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="Video: asking how much was invoiced each month this year, clicking September to see its invoices, saving the report, comparing revenue with last year, average time and spend by appointment type, and clicking an inventory-expiring bar to see the items"></video><button class="vbtn" type="button" aria-label="Pause video">Pause</button></div><figcaption>Workflow recorded in the TriageIQ Vet prototype, with sample data.</figcaption></figure>
     </div>
@@ -453,6 +473,7 @@ footer p { max-width: 60ch; }
         <li><span class="dot done"></span><div><b>Next Up.</b> Everyone's coming appointments for the day, with patient alerts.</div></li>
         <li><span class="dot done"></span><div><b>The whole SOAP.</b> Start it from the appointment and fill every section, vitals included.</div></li>
         <li><span class="dot done"></span><div><b>Whiteboard and treatment sheets.</b> The same live hospital board as the desktop.</div></li>
+        <li><span class="dot done"></span><div><b>Monitoring sheet.</b> Record vitals, medications and anesthesia at the patient’s side, in the same table as the desktop.</div></li>
         <li><span class="dot done"></span><div><b>Inventory by scan.</b> Receive, in-hospital use, wastage and the want list.</div></li>
         <li><span class="dot done"></span><div><b>Calendar at a glance.</b> The day by resource, view only.</div></li>
       </ul>
