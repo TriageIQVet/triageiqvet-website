@@ -105,6 +105,11 @@ nav a[aria-current="page"]:not(.btn) { color: var(--teal-text); box-shadow: inse
 .vrow .vwrap { margin-inline: 0; }
 .vrow .shot figcaption { text-align: left; }
 #p-med .vwrap { max-width: min(100%, calc(50vh * 1000 / 720)); }
+.vrow.sqrow { grid-template-columns: minmax(0, 1fr) min(50vh, 460px); margin-top: 20px; }
+.vrow.sqrow > .shot { justify-self: end; }
+.vwrap.sq { width: min(100%, 50vh, 460px); max-width: none; }
+.vrow.sqrow > .shot { width: 100%; }
+.sqhead { display: grid; gap: 6px; margin-top: 36px; }
 .shot video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: #F7F3EC; }
 .vbtn { position: absolute; right: 10px; bottom: 10px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: rgba(13,74,99,.86); color: #fff; font: 600 .82rem/1 var(--body); cursor: pointer; }
 .vbtn:hover { background: rgba(13,74,99,1); }
@@ -213,7 +218,8 @@ footer p { max-width: 60ch; }
   section { padding-block: 56px; }
   .hero .wrap, .feature, .signup, .band .wrap, .vrow { grid-template-columns: minmax(0, 1fr); }
   .vrow .vwrap { margin-inline: auto; }
-  #a-client .vrow { grid-template-columns: minmax(0, 1fr); }
+  #a-client .vrow, .vrow.sqrow { grid-template-columns: minmax(0, 1fr); }
+  .vrow.sqrow > .shot { justify-self: center; }
   #a-client .vrow > .shot { justify-self: center; }
   .vwrap.phone { width: min(72vw, 280px); }
   .feature .intro { position: static; }
@@ -438,12 +444,22 @@ footer p { max-width: 60ch; }
     <div class="vrow">
       <ul class="checks">
       <li><span class="dot done"></span><div><b>Ask in plain words.</b> “How much did we invoice each month this year?” comes back as a chart, a summary and the invoices for each month.</div></li>
-      <li><span class="dot done"></span><div><b>More than 25 built-in reports.</b> Revenue by month, production by provider, daily close-out, reminder compliance, lapsed clients, inventory expiring and the controlled-drug log.</div></li>
+      <li><span class="dot done"></span><div><b>More than 30 built-in reports.</b> Revenue by month, year to year comparison, production by provider, daily close-out, reminder compliance, lapsed clients, inventory expiring and the controlled-drug log.</div></li>
       <li><span class="dot done"></span><div><b>Against last year.</b> Revenue and production show the same period last year and the change.</div></li>
       <li><span class="dot done"></span><div><b>Click to see why.</b> A bar or a row opens the invoices, items or patients behind the number.</div></li>
-      <li><span class="dot done"></span><div><b>Save, share or download.</b> Save a report to run again, share it with coworkers or user groups, or download it as a PDF, Excel or CSV file.</div></li>
+      <li><span class="dot done"></span><div><b>Save, share or download.</b> Save a question to run again, share reports with coworkers or user groups, or download them as a PDF, Excel or CSV file.</div></li>
     </ul>
       <figure class="shot"><div class="vwrap"><video src="reports.mp4" poster="reports.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="Video: asking how much was invoiced each month this year, clicking September to see its invoices, saving the report, comparing revenue with last year, average time and spend by appointment type, and clicking an inventory-expiring bar to see the items"></video><button class="vbtn" type="button" aria-label="Pause video">Pause</button></div><figcaption>Workflow recorded in the TriageIQ Vet prototype, with sample data.</figcaption></figure>
+    </div>
+    <div class="sqhead"><h3>Year to Year Comparison</h3><p>Seven years of the clinic on one page, so you can see what is growing and what is slipping before it shows up in the bank account.</p></div>
+    <div class="vrow sqrow">
+      <ul class="checks">
+      <li><span class="dot done"></span><div><b>Seven years, one page.</b> Each year has its own color, and this year’s line is bold.</div></li>
+      <li><span class="dot done"></span><div><b>23 measures by month.</b> Revenue, appointments kept, patients seen, packages sold, cost per patient, overhead, wastage, reminder compliance and more, each with this year so far and the change.</div></li>
+      <li><span class="dot done"></span><div><b>Click any chart for the numbers behind it.</b> Payments collected opens by payment type, cost per patient by cost, overhead and services, tips by groomer.</div></li>
+      <li><span class="dot done"></span><div><b>Pick a month.</b> See every measure for that month side by side across the years, then download it.</div></li>
+    </ul>
+      <figure class="shot"><div class="vwrap sq"><video src="year-to-year.mp4" poster="year-to-year.jpg" width="720" height="720" muted loop playsinline preload="metadata" aria-label="Video: the Year to Year Comparison report with seven years of monthly charts, opening the revenue chart to see its breakdown, and picking a month to compare every measure across the years"></video><button class="vbtn" type="button" aria-label="Pause video">Pause</button></div><figcaption>Recorded in the TriageIQ Vet prototype, with sample data.</figcaption></figure>
     </div>
   </div></section>
 
