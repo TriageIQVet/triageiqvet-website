@@ -4,7 +4,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="TriageIQ Vet is practice management software for small-animal clinics with boarding, daycare and grooming.">
+<meta name="description" content="TriageIQ Vet is practice management software for general practice, emergency and specialty small-animal veterinary practices, built to easily manage boarding, daycare and grooming.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Fragment+Mono&display=swap">
 <style>
 /* Layout: the site borrows the product's own signal. A hollow circle is work still to do; a filled circle is work recorded. */
@@ -233,6 +233,17 @@ footer p { max-width: 60ch; }
   .effects > div + div { border-left: 0; border-top: 1px solid var(--line); }
   .dose-grid { grid-template-columns: minmax(0, 1fr); }
 }
+.stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.stack > div { border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; display: grid; gap: 14px; align-content: start; background: var(--surface); }
+.stack .one { border: 2px solid var(--teal); background: var(--tint); }
+.stack h3 { font-size: 1.15rem; color: var(--navy); }
+.stack .tools { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.stack .tools li { font-size: .85rem; padding: 3px 10px; border-radius: 999px; border: 1px dashed var(--muted); color: var(--muted); }
+.stack .one .tools li { border: 1px solid var(--teal); color: var(--navy); background: var(--surface); }
+.stack .checks { gap: 8px; }
+.stack .no .checks .dot { background: var(--spark); }
+@media (max-width: 900px) { .stack { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .stack .no .tools { display: none; } .stack > div { padding: 18px; } }
 @media (prefers-reduced-motion: reduce) { .flash { animation: none; } }
 </style>
 
@@ -260,7 +271,7 @@ footer p { max-width: 60ch; }
     <div class="hero-copy">
       <p class="eyebrow">Smarter practice management for veterinary clinics</p>
       <h1>Do each thing once.</h1>
-      <p class="lede">TriageIQ Vet is practice software for small-animal clinics with boarding, daycare and grooming. Every scan, check-off and signature feeds the invoice, the stock count and the record at the same time.</p>
+      <p class="lede">TriageIQ Vet is practice software for general practice, emergency and specialty small-animal veterinary practices, and it's built to easily manage boarding, daycare and grooming too. Every scan, check-off and signature feeds the invoice, the stock count and the record at the same time.</p>
       <div class="actions"><a class="btn" href="#early-access">Join early access</a><a class="btn plain" href="#product">See the product</a></div>
     </div>
     <div class="panel" aria-label="Scanning demo with sample data">
@@ -282,7 +293,27 @@ footer p { max-width: 60ch; }
       <div class="item"><h3>Edit them</h3><p>Change anything to match how your clinic works, and leave the rest alone.</p></div>
       <div class="item"><h3>Create your own</h3><p>Skip a default and build your own from scratch.</p></div>
     </div>
-    <div class="item mt" style="max-width:820px"><h3><span class="big">16,000+</span> service codes, set up and ready to use</h3><p>Common medications come with typical doses and sig lines, and lab tests come set up for you with the sample, tube and turnaround. Each code is linked to its matching inventory item, so that's one less thing your clinic has to worry about. We chose these codes because they're common and the same from clinic to clinic.</p></div>
+    <div class="item mt" style="max-width:820px"><h3><span class="big">16,000+</span> service codes, set up and ready to use</h3><p>Common medications come with doses and sig lines, and lab tests come set up for you with the sample, tube and turnaround. Each code is linked to its matching inventory item, so that's one less thing your clinic has to worry about. We chose these codes because they're common and the same from clinic to clinic.</p><p><b>Default doses are always the manufacturer's low dose</b>, and every default, from doses and sig lines to lab details, can be changed by your clinic.</p></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="intro"><h2>One system instead of a stack of them.</h2><p>Many clinics pay for a separate program for each part of the day. Each one has its own login, its own training and its own bill, and they don't share information well, so staff copy the same details from one to the next.</p></div>
+    <div class="stack mt">
+      <div class="no"><h3>A separate program for each job</h3>
+        <ul class="tools" aria-label="Separate programs"><li>Appointment calendar</li><li>Online booking</li><li>Reminders and two-way texting</li><li>Phone calls</li><li>Treatment sheets and whiteboard</li><li>Staff scheduling and time clock</li><li>Clinic app</li><li>Client app</li></ul>
+        <ul class="checks">
+          <li><span class="dot"></span><div><b>Several subscriptions</b> to pay for and keep track of.</div></li>
+          <li><span class="dot"></span><div><b>Gaps between them.</b> Details get typed in twice, and things fall through the cracks when the programs don't talk to each other.</div></li>
+          <li><span class="dot"></span><div><b>A training for each one,</b> so every new hire has to learn several systems before they can really help.</div></li>
+        </ul></div>
+      <div class="one"><h3>TriageIQ Vet: everything in one spot</h3>
+        <ul class="tools" aria-label="Built into TriageIQ Vet"><li>Appointment calendar</li><li>Online booking</li><li>Reminders and two-way texting</li><li>Phone calls</li><li>Treatment sheets and whiteboard</li><li>Staff scheduling and time clock</li><li>Clinic app</li><li>Client app</li></ul>
+        <ul class="checks">
+          <li><span class="dot done"></span><div><b>One login</b> for each person on the team, at the computer and in the Clinic App.</div></li>
+          <li><span class="dot done"></span><div><b>Nothing to keep in sync.</b> A booking, a text, a treatment, a charge and a payment all land on the same client and patient.</div></li>
+          <li><span class="dot done"></span><div><b>One system to learn,</b> with one Help Center, so new staff get up to speed faster.</div></li>
+        </ul></div>
+    </div>
   </div></section>
 
   <section class="tinted"><div class="wrap">
@@ -331,6 +362,7 @@ footer p { max-width: 60ch; }
       <button type="button" data-jump="p-staff">Staff schedule</button>
       <button type="button" data-jump="p-reports">Reports</button>
       <button type="button" data-jump="p-goals">Goals</button>
+      <button type="button" data-jump="p-ai">AI</button>
       <button type="button" data-jump="p-setup">Templates</button>
     </div>
   </div></div>
@@ -340,12 +372,11 @@ footer p { max-width: 60ch; }
     <ul class="checks">
       <li><span class="dot done"></span><div><b>Discharges.</b> Default instructions for common surgeries and visits fill in the patient and clinic details.</div></li>
       <li><span class="dot done"></span><div><b>Medication information.</b> Start from ready-made sheets for your clients.</div></li>
-      <li><span class="dot done"></span><div><b>More than 16,000 service codes, ready to use.</b> Common medications come with typical doses and sig lines, lab tests come set up with the sample, tube and turnaround, and each code is linked to its matching inventory item. These codes are common and the same from clinic to clinic, so there's one less thing to set up.</div></li>
+      <li><span class="dot done"></span><div><b>More than 16,000 service codes, ready to use.</b> Common medications come with doses and sig lines, lab tests come set up with the sample, tube and turnaround, and each code is linked to its matching inventory item. Default doses are always the manufacturer's low dose, and your clinic can change any default. These codes are common and the same from clinic to clinic, so there's one less thing to set up.</div></li>
       <li><span class="dot done"></span><div><b>Inventory.</b> Start with default items and adjust them to what you stock.</div></li>
       <li><span class="dot done"></span><div><b>Reminders and standard of care.</b> These load with the species, and each patient only shows the reminders it has actually had.</div></li>
       <li><span class="dot done"></span><div><b>User groups come pre-built.</b> Front desk, technician, DVM, lead, billing and managers start with sensible permissions. Copy one to make a custom group.</div></li>
       <li><span class="dot done"></span><div><b>Restore defaults undoes mistakes.</b> You can experiment with user groups and get back to where you started.</div></li>
-      <li><span class="dot done"></span><div><b>Appointment kinds are ready to book.</b> They come with colors, check-in forms and online-booking rules, and you can add your own and change the order.</div></li>
       <li><span class="dot done"></span><div><b>Every screen opens on what's usual.</b> Set the default calendar view, printers and lock-screen time once.</div></li>
     </ul>
   </div></section>
@@ -355,11 +386,11 @@ footer p { max-width: 60ch; }
     <ul class="checks">
       <li><span class="dot done"></span><div><b>Scan to fill the details.</b> A barcode scan fills the product, lot, expiry and serial number.</div></li>
       <li><span class="dot done"></span><div><b>One button for every other movement.</b> Receive, in-hospital use and wastage sit behind the box icon on every page.</div></li>
-      <li><span class="dot done"></span><div><b>Costs protect margins.</b> A supplier price rise over the clinic's limit lands on a review list before it changes a fee.</div></li>
+      <li><span class="dot done"></span><div><b>Costs protect margins.</b> When a supplier's cost goes up past the clinic's limit, the item lands on a review list so you can raise its price to match.</div></li>
       <li><span class="dot done"></span><div><b>Controlled drugs tracked by bottle.</b> Every draw is logged and checked against counts, and waste needs a witness. Only the Medical Director verifies receipts.</div></li>
       <li><span class="dot done"></span><div><b>Reports for inspection.</b> The controlled-drug log runs for any date range, split by schedule.</div></li>
       <li><span class="dot done"></span><div><b>Receiving by delivery.</b> Check in a whole delivery against its order, with lots and expiry dates, in one pass.</div></li>
-      <li><span class="dot done"></span><div><b>Disposal on the record.</b> Expired and returned stock is disposed of with a reason, and controlled drugs need a witness.</div></li>
+      <li><span class="dot done"></span><div><b>Disposal on the record.</b> Returned stock goes back on the shelf when it can be reused. Anything disposed of, like expired stock, is recorded with a reason, and controlled drugs need a witness.</div></li>
     </ul>
   </div></section>
 
@@ -494,6 +525,18 @@ footer p { max-width: 60ch; }
     </div>
   </div></section>
 
+  <section id="p-ai"><div class="wrap feature">
+    <div class="intro"><h2>AI where it saves time, and off if you'd rather</h2><p>TriageIQ Vet uses AI in a limited way, only for a few jobs where it clearly helps. A person checks the result every time.</p></div>
+    <ul class="checks">
+      <li><span class="dot done"></span><div><b>Voice dictation for SOAPs.</b> Talk through the visit, and your words are sorted into the right SOAP sections for you to check before signing.</div></li>
+      <li><span class="dot done"></span><div><b>Voice dictation for call notes.</b> Recap a phone call out loud, and it becomes one short, clear note on the client's record, with every date, amount and decision kept.</div></li>
+      <li><span class="dot done"></span><div><b>Conversations summarized.</b> Recorded calls and long text or email threads get a short summary, so anyone can catch up quickly.</div></li>
+      <li><span class="dot done"></span><div><b>Reports from a plain question.</b> Ask something like "How much did we invoice each month this year?" and get a chart, with the invoices behind every number one click away.</div></li>
+      <li><span class="dot done"></span><div><b>Goal suggestions.</b> A plan built from your own numbers, clearly marked as estimates, never promises.</div></li>
+      <li><span class="dot done"></span><div><b>Your choice.</b> If you don't want AI in your clinic, an admin can turn it off for everyone. Everything else keeps working without it.</div></li>
+    </ul>
+  </div></section>
+
   <section id="p-setup"><div class="wrap feature">
     <div class="intro"><h2>Templates that attach themselves</h2><p>One search page holds every kind of template, so staff learn one place.</p></div>
     <ul class="checks">
@@ -616,7 +659,7 @@ footer p { max-width: 60ch; }
   <section style="padding-top:32px"><div class="wrap">
     <div>
       <details open><summary>Can we use TriageIQ Vet today?</summary><p>Not in a live clinic yet. It's in development, and a pilot comes first. You can request a 14-day free trial in a test environment, but it isn't fully developed yet.</p></details>
-      <details><summary>What kind of clinic is it for?</summary><p>Small-animal clinics, including those with boarding, daycare and grooming. Herd and production animals come later.</p></details>
+      <details><summary>What kind of clinic is it for?</summary><p>General practice, emergency and specialty small-animal veterinary practices, including those that offer boarding, daycare and grooming. Herd and production animals come later.</p></details>
       <details><summary>Can we keep our records?</summary><p>That is the plan. Live data moves with original client and patient IDs, and older records move as read-only history. How much moves depends on what your current software can export.</p></details>
       <details><summary>What do we need at the clinic?</summary><p>TriageIQ Vet runs in a web browser. Plan for an internet connection with at least 50 Mbps download speed and 20 Mbps upload speed. You'll also need barcode scanners, label printers and card terminals, and our team will go over which ones work best for your clinic.</p></details>
       <details><summary>What does it cost?</summary><p>Pricing hasn't been set.</p></details>
