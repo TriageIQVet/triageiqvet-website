@@ -245,6 +245,34 @@ footer p { max-width: 60ch; }
 .stack .no .checks .dot { background: var(--spark); }
 @media (max-width: 900px) { .stack { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 520px) { .stack .no .tools { display: none; } .stack > div { padding: 18px; } }
+
+/* Product tabs */
+.product .page-head { padding-block: 32px 4px; }
+[data-view="product"] .page-head h1 { font-size: clamp(2rem, 4vw, 2.8rem); }
+[data-view="product"] .page-head .intro { max-width: none; }
+.cnav { position: sticky; top: 64px; z-index: 5; background: var(--ground); border-bottom: 1px solid var(--line); }
+.cnav .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; padding-block: 10px; }
+.ctabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; padding: 2px; }
+.ctabs::-webkit-scrollbar { display: none; }
+.ctabs button { flex: none; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font: 600 .9rem/1 var(--body); color: var(--navy); cursor: pointer; white-space: nowrap; }
+.ctabs button[aria-selected="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
+.carr { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--navy); font: 700 1.4rem/1 var(--body); cursor: pointer; }
+.carr:disabled { opacity: .35; cursor: default; }
+.product .stage section { padding-block: 28px 20px; }
+.product .stage section:not(.on) { display: none; }
+.product .stage section.first { border-top: 0; }
+.product.product .stage .checks { gap: 8px; }
+.product .stage .feature > .checks { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+.product .stage .feature { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.product .stage .feature .intro { max-width: 52rem; }
+.cfoot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 12px 40px; }
+.ccount { color: var(--muted); font-size: .9rem; }
+.cnext { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--teal); color: #fff; font: 600 .95rem/1 var(--body); cursor: pointer; }
+@media (max-width: 760px) {
+  .product .stage .feature > .checks { grid-template-columns: minmax(0, 1fr); }
+  .carr { display: none; }
+  .cnav .wrap { grid-template-columns: minmax(0, 1fr); }
+}
 @media (prefers-reduced-motion: reduce) { .flash { animation: none; } }
 </style>
 
@@ -352,22 +380,13 @@ footer p { max-width: 60ch; }
 <div data-view="product" class="product" hidden>
   <div class="page-head"><div class="wrap">
     <div class="intro"><p class="eyebrow">Product</p><h1>Built around a clinic workflow.</h1><p class="lede">Everything below reads and writes one shared record. This page describes the planned product.</p></div>
-    <div class="jump" aria-label="On this page">
-      <button type="button" data-jump="p-custom">Customizing</button>
-      <button type="button" data-jump="p-stock">Inventory</button>
-      <button type="button" data-jump="p-med">Medications</button>
-      <button type="button" data-jump="p-board">Whiteboard</button>
-      <button type="button" data-jump="p-record">Medical record</button>
-      <button type="button" data-jump="p-comply">Compliance</button>
-      <button type="button" data-jump="p-desk">Front desk</button>
-      <button type="button" data-jump="p-stay">Boarding and grooming</button>
-      <button type="button" data-jump="p-staff">Staff schedule</button>
-      <button type="button" data-jump="p-reports">Reports</button>
-      <button type="button" data-jump="p-goals">Goals</button>
-      <button type="button" data-jump="p-ai">AI</button>
-      <button type="button" data-jump="p-setup">Templates</button>
-    </div>
   </div></div>
+  <div class="cnav" aria-label="Product sections"><div class="wrap">
+    <button type="button" class="carr" data-step="-1" aria-label="Previous section">‹</button>
+    <div class="ctabs" role="tablist"></div>
+    <button type="button" class="carr" data-step="1" aria-label="Next section">›</button>
+  </div></div>
+  <div class="stage"><div>
 
   <section id="p-custom"><div class="wrap feature">
     <div class="intro"><h2>Fully customizable, with a head start</h2><p>Optional defaults give every clinic a working setup on day one. Use them, edit them or create your own.</p></div>
@@ -502,7 +521,10 @@ footer p { max-width: 60ch; }
     </ul>
       <figure class="shot"><div class="vwrap"><video src="reports.mp4" poster="reports.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="Video: asking how much was invoiced each month this year, clicking September to see its invoices, saving the report, comparing revenue with last year, average time and spend by appointment type, and clicking an inventory-expiring bar to see the items"></video><button class="vbtn" type="button" aria-label="Pause video">Pause</button></div><figcaption>Workflow recorded in the TriageIQ Vet prototype, with sample data.</figcaption></figure>
     </div>
-    <div class="sqhead"><h3>Year to Year Comparison</h3><p>Seven years of the clinic on one page, so you can see what is growing and what is slipping before it shows up in the bank account.</p></div>
+  </div></section>
+
+  <section id="p-yoy"><div class="wrap">
+    <div class="intro"><h2>Year to Year Comparison</h2><p>Seven years of the clinic on one page, so you can see what is growing and what is slipping before it shows up in the bank account.</p></div>
     <div class="vrow sqrow">
       <ul class="checks">
       <li><span class="dot done"></span><div><b>Seven years, one page.</b> Each year has its own color, and this year’s line is bold.</div></li>
@@ -549,6 +571,7 @@ footer p { max-width: 60ch; }
       <li><span class="dot done"></span><div><b>One base treatment sheet.</b> Customized on each patient, so the template list never sprawls.</div></li>
     </ul>
   </div></section>
+  </div><div class="wrap cfoot"><span class="ccount" aria-live="polite"></span><button type="button" class="cnext"></button></div></div>
 </div>
 
 
@@ -708,6 +731,47 @@ function route(first) {
 addEventListener("hashchange", () => route());
 route(true);
 document.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click", () => document.getElementById(b.dataset.jump).scrollIntoView()));
+// Product tabs: related sections grouped; tabs, arrows, swipe, keyboard
+(() => {
+  const prod = document.querySelector(".product"), secs = [...prod.querySelectorAll(".stage section")], byId = id => secs.find(s => s.id === id);
+  const tabs = prod.querySelector(".ctabs");
+  const GROUPS = [
+    ["Setup and templates", ["p-custom", "p-setup"]],
+    ["Clinical care", ["p-med", "p-board", "p-record"]],
+    ["Inventory and compliance", ["p-stock", "p-comply"]],
+    ["Front desk and stays", ["p-desk", "p-stay"]],
+    ["Staff schedule", ["p-staff"]],
+    ["Reports", ["p-reports", "p-yoy"]],
+    ["Goals and AI", ["p-goals", "p-ai"]]
+  ];
+  let units = [], cur = 0;
+  function build() {
+    units = GROUPS.map(([n, ids]) => [n, ids.map(byId)]);
+    units.forEach(([n], k) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.textContent = n; b.addEventListener("click", () => show(k, true)); tabs.appendChild(b); });
+    show(0);
+  }
+  function show(i, user) {
+    cur = Math.max(0, Math.min(units.length - 1, i));
+    const vis = units[cur][1];
+    secs.forEach(s => { const on = vis.includes(s); s.classList.toggle("on", on); s.classList.toggle("first", s === vis[0]); s.inert = !on; });
+    [...tabs.children].forEach((b, k) => { b.setAttribute("aria-selected", k === cur); b.tabIndex = k === cur ? 0 : -1; });
+    const t = tabs.children[cur]; tabs.scrollTo({ left: t.offsetLeft - tabs.clientWidth / 2 + t.offsetWidth / 2 });
+    prod.querySelector('[data-step="-1"]').disabled = cur === 0; prod.querySelector('[data-step="1"]').disabled = cur === units.length - 1;
+    prod.querySelector(".ccount").textContent = (cur + 1) + " of " + units.length;
+    const nx = prod.querySelector(".cnext"); nx.hidden = cur === units.length - 1; if (!nx.hidden) nx.textContent = "Next: " + units[cur + 1][0] + " ›";
+    if (user) { const top = prod.querySelector(".cnav").getBoundingClientRect().top; if (top < 0 || top > 160) prod.querySelector(".cnav").scrollIntoView(); }
+  }
+  prod.querySelectorAll(".carr").forEach(b => b.addEventListener("click", () => show(cur + +b.dataset.step, true)));
+  prod.querySelector(".cnext").addEventListener("click", () => show(cur + 1, true));
+  tabs.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { show(cur + (e.key === "ArrowRight" ? 1 : -1)); tabs.children[cur].focus(); e.preventDefault(); } });
+  let x0 = null, y0 = 0; const st = prod.querySelector(".stage");
+  st.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  st.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && !e.target.closest("video")) show(cur + (dx < 0 ? 1 : -1), true); x0 = null; }, { passive: true });
+  const hdr = document.querySelector("header.site"), nav = prod.querySelector(".cnav");
+  const pin = () => nav.style.top = (getComputedStyle(hdr).position === "sticky" ? hdr.getBoundingClientRect().height : 0) + "px"; pin(); addEventListener("resize", pin);
+  build();
+})();
+
 
 const START = () => [
   { name: "IV catheter, 22 g", lot: "C2291", exp: "08/2027", stock: 46, price: 0, done: true },
